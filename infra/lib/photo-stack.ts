@@ -22,7 +22,7 @@ export interface PhotoStackProps extends cdk.StackProps {
  *
  *   originals/*      private uploads (never served)
  *   thumbs/*         400px renditions         -> served via CloudFront
- *   display/*        2000px renditions        -> served via CloudFront
+ *   display/*        3000px renditions        -> served via CloudFront
  *   meta/*           per-photo metadata       (private; input to the manifest)
  *   manifest.json    gallery index            -> served via CloudFront
  *

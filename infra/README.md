@@ -8,7 +8,7 @@ This package is standalone: it has its own `package.json` and does not affect th
 | Resource | Purpose |
 | --- | --- |
 | S3 bucket (private, encrypted, TLS-only, **retained on stack delete**) | Holds originals, renditions and the manifest |
-| Lambda `PhotoProcessor` (Node 22, arm64, 2 GB) | On upload/delete of `originals/*.jpg`: makes the 400px and 2000px JPEGs, records EXIF + tags, rewrites `manifest.json` |
+| Lambda `PhotoProcessor` (Node 22, arm64, 2 GB) | On upload/delete of `originals/*.jpg`: makes the 400px and 3000px JPEGs, records EXIF + tags, rewrites `manifest.json` |
 | IAM role for the Lambda | Reads `originals/`; writes/deletes only derived objects. It cannot modify or delete originals |
 | CloudFront distribution (origin access control) | The only public entry point. Serves `thumbs/*`, `display/*`, `manifest.json`; every other path returns 403 |
 
@@ -17,7 +17,7 @@ Bucket layout:
 ```
 originals/   <- you upload here. Private, never served.
 thumbs/      400px long edge   (served)
-display/     2000px long edge  (served)
+display/     3000px long edge  (served)
 meta/        one JSON file per photo, input to the manifest (private)
 manifest.json   the gallery index (served): all photos, their EXIF fields and tags
 ```
@@ -93,7 +93,7 @@ At 20-500 photos and a handful of visitors the expected cost is well under $1/mo
 
 ## Notes and limits
 
-- Anyone who learns a CloudFront URL can load that 400px/2000px image directly; there is no login. Originals can't be fetched this way.
+- Anyone who learns a CloudFront URL can load that 400px/3000px image directly; there is no login. Originals can't be fetched this way.
 - The bucket is retained if you run `cdk destroy`, because it holds the only copies of the originals. Empty and delete it by hand if you really want it gone.
 - The Lambda is triggered per upload. Uploading dozens of photos at once works (they run in parallel and the manifest is written with conditional writes so none are lost), but it may briefly show a partial gallery.
 
