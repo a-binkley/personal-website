@@ -1,0 +1,25 @@
+{
+	"name": "personal-website-infra",
+	"version": "0.1.0",
+	"private": true,
+	"description": "AWS CDK infrastructure for the gallery on adrianbinkley.com",
+	"scripts": {
+		"build": "tsc --noEmit",
+		"build:lambda": "npm ci --prefix lambda/photo-processor && npm run build --prefix lambda/photo-processor",
+		"test": "tsx --test test/*.test.ts && npm test --prefix lambda/photo-processor",
+		"synth": "npm run build:lambda && cdk synth",
+		"diff": "npm run build:lambda && cdk diff",
+		"deploy": "npm run build:lambda && cdk deploy --all"
+	},
+	"dependencies": {
+		"aws-cdk-lib": "^2.278.0",
+		"constructs": "^10.4.2"
+	},
+	"devDependencies": {
+		"@types/node": "^20.17.19",
+		"aws-cdk": "^2.1150.0",
+		"ts-node": "^10.9.2",
+		"tsx": "^4.23.15",
+		"typescript": "~5.8.2"
+	}
+}
