@@ -2,7 +2,7 @@ import sharp, { Sharp } from 'sharp';
 
 /** Long-edge sizes in pixels. */
 export const THUMB_SIZE = 400;
-export const DISPLAY_SIZE = 2000;
+export const DISPLAY_SIZE = 3000;
 
 export interface Rendition {
 	buffer: Buffer;
@@ -15,9 +15,18 @@ export interface Renditions {
 	display: Rendition;
 }
 
-async function render(pipeline: Sharp, size: number, quality: number): Promise<Rendition> {
+async function render(
+	pipeline: Sharp,
+	size: number,
+	quality: number,
+): Promise<Rendition> {
 	const { data, info } = await pipeline
-		.resize({ width: size, height: size, fit: 'inside', withoutEnlargement: true })
+		.resize({
+			width: size,
+			height: size,
+			fit: 'inside',
+			withoutEnlargement: true,
+		})
 		.jpeg({ quality, mozjpeg: true, progressive: true })
 		.toBuffer({ resolveWithObject: true });
 	return { buffer: data, width: info.width, height: info.height };
