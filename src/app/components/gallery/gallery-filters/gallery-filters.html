@@ -1,0 +1,86 @@
+<div class="filters">
+	<div class="group">
+		<label class="group-title" for="filter-date">Date taken</label>
+		<p-datepicker
+			inputId="filter-date"
+			selectionMode="range"
+			dateFormat="M d, yy"
+			placeholder="Any date"
+			appendTo="body"
+			[showIcon]="true"
+			[showButtonBar]="true"
+			[readonlyInput]="true"
+			[minDate]="dateBounds().min"
+			[maxDate]="dateBounds().max"
+			[ngModel]="dateRange"
+			(ngModelChange)="onDates($event)"
+		/>
+	</div>
+
+	@for (item of rangeFields; track item.field) {
+	<fieldset class="group">
+		<legend class="group-title">{{ item.label }}</legend>
+		<div class="range">
+			<input
+				pInputText
+				type="text"
+				inputmode="decimal"
+				autocomplete="off"
+				placeholder="Min"
+				[attr.aria-label]="item.label + ' minimum'"
+				[attr.aria-invalid]="isInvalid(item.field, 'min')"
+				[class.ng-invalid]="isInvalid(item.field, 'min')"
+				[class.ng-dirty]="isInvalid(item.field, 'min')"
+				[value]="text()[item.field].min"
+				(input)="onRange(item.field, 'min', $event)"
+			/>
+			<span aria-hidden="true">to</span>
+			<input
+				pInputText
+				type="text"
+				inputmode="decimal"
+				autocomplete="off"
+				placeholder="Max"
+				[attr.aria-label]="item.label + ' maximum'"
+				[attr.aria-invalid]="isInvalid(item.field, 'max')"
+				[class.ng-invalid]="isInvalid(item.field, 'max')"
+				[class.ng-dirty]="isInvalid(item.field, 'max')"
+				[value]="text()[item.field].max"
+				(input)="onRange(item.field, 'max', $event)"
+			/>
+		</div>
+		<small class="hint">{{ item.hint }}</small>
+	</fieldset>
+	} @if (tagCounts().length > 0) {
+	<fieldset class="group tags">
+		<legend class="group-title">Tags</legend>
+		<ul class="tag-list">
+			@for (item of tagCounts(); track item.tag) {
+			<li>
+				<p-checkbox
+					name="tags"
+					[inputId]="'filter-tag-' + $index"
+					[value]="item.tag"
+					[ngModel]="filters().tags"
+					(ngModelChange)="onTags($event)"
+				/>
+				<label [for]="'filter-tag-' + $index">
+					{{ item.tag }} <span class="count">({{ item.count }})</span>
+				</label>
+			</li>
+			}
+		</ul>
+	</fieldset>
+	}
+
+	<div class="actions">
+		<p-button
+			label="Clear all"
+			icon="pi pi-times"
+			size="small"
+			[text]="true"
+			[disabled]="activeCount() === 0"
+			(onClick)="clear()"
+		/>
+	</div>
+</div>

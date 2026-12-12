@@ -6,3 +6,5 @@ export enum COLORS {
 	ACCENT = '#6D9886',
 	CONTRAST = '#393E46',
 }
+
+export * from './gallery';
