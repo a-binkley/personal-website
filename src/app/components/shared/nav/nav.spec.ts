@@ -20,4 +20,9 @@ describe('NavComponent', () => {
 	it('should create', () => {
 		expect(component).toBeTruthy();
 	});
+
+	it('links to the gallery', () => {
+		const item = component.navItems.find((i) => i.label === 'Gallery');
+		expect(item?.routerLink).toBe('/gallery');
+	});
 });

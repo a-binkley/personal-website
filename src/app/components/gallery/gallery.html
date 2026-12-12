@@ -1,0 +1,102 @@
+<app-nav current="gallery"></app-nav>
+<div class="page-wrapper" role="main">
+	<h1>Gallery</h1>
+	<section id="gallery-body">
+		@switch (status()) { @case (lsEnum.LOADING) {
+		<p-progress-spinner ariaLabel="loading" />
+		} @case (lsEnum.ERROR) {
+		<p-message severity="error"
+			>Error loading the gallery. Please try again later</p-message
+		>
+		} @case (lsEnum.READY) {
+		<div class="toolbar" role="toolbar" aria-label="Gallery options">
+			<p-button
+				label="Filter"
+				icon="pi pi-filter"
+				[outlined]="!showFilters()"
+				[badge]="activeFilters() > 0 ? '' + activeFilters() : undefined"
+				(onClick)="toggleFilters()"
+			/>
+			<p-button
+				label="Sort"
+				icon="pi pi-sort-alt"
+				[outlined]="!showSort()"
+				(onClick)="toggleSort()"
+			/>
+			<span class="result-count" aria-live="polite">
+				{{ visible().length }} of {{ photos().length }}
+				{{ photos().length === 1 ? 'photo' : 'photos' }}
+			</span>
+		</div>
+
+		<div class="panel" [class.open]="showFilters()">
+			<div class="panel-inner" [attr.inert]="showFilters() ? null : ''">
+				<app-gallery-filters [photos]="photos()" [(filters)]="filters" />
+			</div>
+		</div>
+
+		<div class="panel" [class.open]="showSort()">
+			<div class="panel-inner" [attr.inert]="showSort() ? null : ''">
+				<div class="sort-panel">
+					<label for="gallery-sort">Sort by</label>
+					<p-select
+						inputId="gallery-sort"
+						optionLabel="label"
+						optionValue="value"
+						appendTo="body"
+						[options]="sortChoices"
+						[ngModel]="sortValue()"
+						(ngModelChange)="onSort($event)"
+					/>
+				</div>
+			</div>
+		</div>
+
+		@if (photos().length === 0) {
+		<p class="empty">No photos yet. Check back soon.</p>
+		} @else if (visible().length === 0) {
+		<div class="empty">
+			<p>No photos match these filters.</p>
+			<p-button
+				label="Clear filters"
+				icon="pi pi-times"
+				[outlined]="true"
+				(onClick)="clearFilters()"
+			/>
+		</div>
+		} @else {
+		<ul class="grid" aria-label="Photos">
+			@for (photo of visible(); track photo.id) {
+			<li class="tile" [style.--ratio]="ratio(photo)">
+				<button
+					type="button"
+					class="tile-button"
+					aria-label="View photo"
+					(click)="open(photo, $event)"
+				>
+					<img
+						[src]="photo.thumbUrl"
+						[alt]="describe(photo)"
+						[attr.width]="photo.thumbWidth"
+						[attr.height]="photo.thumbHeight"
+						loading="lazy"
+						decoding="async"
+						draggable="false"
+						(contextmenu)="$event.preventDefault()"
+					/>
+				</button>
+			</li>
+			}
+		</ul>
+		} } @default {} }
+	</section>
+</div>
+
+@if (selectedIndex() >= 0) {
+<app-photo-viewer
+	[photos]="visible()"
+	[index]="selectedIndex()"
+	(closed)="close()"
+	(navigate)="goTo($event)"
+/>
+}

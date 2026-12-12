@@ -1,0 +1,213 @@
+@use "../../../variables" as *;
+
+$tile-height: 200px;
+$grid-gap: 8px;
+
+h1 {
+	display: flex;
+	width: 100%;
+	margin: 0;
+	padding-top: 20px;
+	font-weight: 500;
+	font-size: 2.4em;
+	justify-content: center;
+	align-items: center;
+}
+
+#gallery-body {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 16px;
+	width: 100%;
+	padding: 0 24px 40px;
+	box-sizing: border-box;
+
+	p-progress-spinner {
+		align-self: center;
+	}
+
+	p-message {
+		align-self: center;
+	}
+}
+
+.toolbar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.result-count {
+	margin-left: auto;
+	color: rgba($color-contrast, 0.7);
+	font-size: 0.9em;
+}
+
+/* Filter and sort panels slide open between the toolbar and the grid. */
+.panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	margin-top: -16px;
+	transition:
+		grid-template-rows 0.25s ease,
+		margin 0.25s ease;
+
+	&.open {
+		grid-template-rows: 1fr;
+		margin-top: 0;
+	}
+
+	.panel-inner {
+		min-height: 0;
+		overflow: hidden;
+		// Hidden (not just collapsed) so nothing of a closed panel can show through.
+		visibility: hidden;
+		transition: visibility 0s 0.25s;
+	}
+
+	&.open .panel-inner {
+		visibility: visible;
+		transition-delay: 0s;
+		// Room for focus rings, which overflow:hidden would otherwise clip.
+		padding: 2px;
+		margin: -2px;
+	}
+}
+
+.sort-panel {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 20px;
+	background: $color-primary;
+	border: 1px solid rgba($color-contrast, 0.15);
+	border-radius: 12px;
+
+	label {
+		font-weight: 600;
+	}
+}
+
+.empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	margin: 24px 0;
+	color: rgba($color-contrast, 0.8);
+
+	p {
+		margin: 0;
+	}
+}
+
+/* Rows of differing photo shapes that all share one height and fill the full width. */
+.grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: $grid-gap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	// Soaks up the free space on the last row so its photos are not stretched.
+	&::after {
+		content: "";
+		flex-grow: 999;
+	}
+}
+
+@keyframes tile-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.tile {
+	height: $tile-height;
+	flex-grow: calc(var(--ratio, 1.5) * 100);
+	flex-basis: calc(var(--ratio, 1.5) * #{$tile-height});
+	animation: tile-in 0.3s ease-out both;
+}
+
+.tile-button {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	overflow: hidden;
+	background: rgba($color-contrast, 0.12);
+	cursor: pointer;
+	user-select: none;
+	-webkit-touch-callout: none;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition:
+			transform 0.3s ease,
+			filter 0.3s ease;
+	}
+
+	&:hover img {
+		transform: scale(1.04);
+		filter: brightness(1.06);
+	}
+
+	&:focus-visible {
+		outline: 3px solid $color-accent;
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tile {
+		animation: none;
+	}
+
+	.tile-button img,
+	.panel {
+		transition: none;
+	}
+}
+
+/* Tablets */
+@media only screen and (min-width: 500px) and (max-width: 1280px) {
+	.page-wrapper {
+		background: $color-secondary;
+	}
+
+	#gallery-body {
+		padding: 0 16px 32px;
+	}
+}
+
+/* Mobile */
+@media only screen and (max-width: 499px) {
+	.page-wrapper {
+		background: $color-secondary;
+	}
+
+	#gallery-body {
+		padding: 0 10px 24px;
+	}
+
+	.tile {
+		height: 130px;
+		flex-basis: calc(var(--ratio, 1.5) * 130px);
+	}
+
+	.result-count {
+		font-size: 0.8em;
+	}
+}
