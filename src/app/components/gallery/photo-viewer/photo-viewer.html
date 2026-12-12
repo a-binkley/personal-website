@@ -1,0 +1,104 @@
+@if (photo(); as current) {
+<div
+	class="viewer"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Photo viewer"
+	cdkTrapFocus
+	[cdkTrapFocusAutoCapture]="true"
+>
+	<div class="backdrop" role="presentation" (click)="closed.emit()"></div>
+	<div class="top-bar">
+		<span class="counter" aria-live="polite">
+			{{ index() + 1 }} / {{ photos().length }}
+		</span>
+		<button
+			type="button"
+			class="icon-button"
+			aria-label="Photo details"
+			aria-controls="photo-info"
+			[attr.aria-pressed]="showInfo()"
+			[class.active]="showInfo()"
+			(click)="toggleInfo()"
+		>
+			<i class="pi pi-info-circle" aria-hidden="true"></i>
+		</button>
+		<button type="button" class="icon-button" aria-label="Close" (click)="closed.emit()">
+			<i class="pi pi-times" aria-hidden="true"></i>
+		</button>
+	</div>
+
+	<div
+		class="stage"
+		(touchstart)="onTouchStart($event)"
+		(touchend)="onTouchEnd($event)"
+	>
+		<button
+			type="button"
+			class="icon-button nav previous"
+			aria-label="Previous photo"
+			[disabled]="!hasPrevious()"
+			(click)="step(-1)"
+		>
+			<i class="pi pi-chevron-left" aria-hidden="true"></i>
+		</button>
+
+		<figure class="frame">
+			<img
+				class="main"
+				draggable="false"
+				[src]="current.displayUrl"
+				[alt]="describe(current)"
+				[style.background-image]="'url(' + current.thumbUrl + ')'"
+				(contextmenu)="preventDefault($event)"
+			/>
+			@if (showInfo()) {
+			<aside class="info" id="photo-info" aria-label="Photo details">
+				@if (infoRows().length > 0) {
+				<dl>
+					@for (row of infoRows(); track row.label) {
+					<dt>{{ row.label }}</dt>
+					<dd>{{ row.value }}</dd>
+					}
+				</dl>
+				} @else {
+				<p>No camera data is available for this photo.</p>
+				}
+			</aside>
+			}
+		</figure>
+
+		<button
+			type="button"
+			class="icon-button nav next"
+			aria-label="Next photo"
+			[disabled]="!hasNext()"
+			(click)="step(1)"
+		>
+			<i class="pi pi-chevron-right" aria-hidden="true"></i>
+		</button>
+	</div>
+
+	<div class="carousel" #strip role="group" aria-label="All photos">
+		@for (item of photos(); track item.id; let i = $index) {
+		<button
+			type="button"
+			class="thumb"
+			[attr.aria-current]="i === index() ? 'true' : null"
+			[attr.aria-label]="'Show photo ' + (i + 1)"
+			[style.--ratio]="ratio(item)"
+			(click)="navigate.emit(i)"
+		>
+			<img
+				[src]="item.thumbUrl"
+				alt=""
+				loading="lazy"
+				decoding="async"
+				draggable="false"
+				(contextmenu)="preventDefault($event)"
+			/>
+		</button>
+		}
+	</div>
+</div>
+}

@@ -7,7 +7,7 @@ import { MenubarModule } from 'primeng/menubar';
 import { COLORS } from '../../../../constants';
 import { WINDOW } from '../../../app';
 
-type Page = 'home' | 'about' | 'portfolio' | 'contact';
+type Page = 'home' | 'about' | 'portfolio' | 'gallery' | 'contact';
 
 @Component({
 	selector: 'app-nav',
@@ -58,6 +58,12 @@ export class NavComponent implements OnInit {
 				icon: PrimeIcons.BRIEFCASE,
 				routerLink: '/portfolio',
 				style: this.itemStyle('portfolio'),
+			},
+			{
+				label: 'Gallery',
+				icon: PrimeIcons.IMAGES,
+				routerLink: '/gallery',
+				style: this.itemStyle('gallery'),
 			},
 			{
 				label: 'Contact',

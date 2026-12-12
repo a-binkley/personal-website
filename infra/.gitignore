@@ -1,0 +1,3 @@
+cdk.out
+lambda/photo-processor/dist/index.*
+node_modules
