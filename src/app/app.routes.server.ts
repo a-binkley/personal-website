@@ -10,6 +10,10 @@ export const serverRoutes: ServerRoute[] = [
 		renderMode: RenderMode.Client,
 	},
 	{
+		path: 'gallery',
+		renderMode: RenderMode.Client,
+	},
+	{
 		path: 'about',
 		renderMode: RenderMode.Client,
 	},

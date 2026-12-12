@@ -1,11 +1,9 @@
-@import "primeicons/primeicons.css";
+// Variables live in their own file so a component can use them without also pulling this file's CSS
+// (and the whole PrimeIcons stylesheet) into its own styles. Forwarded here so existing imports keep working.
+@forward "variables";
+@use "variables" as *;
 
-$color-primary: #f7f7f7;
-$color-secondary: #f2e7d5;
-$color-accent: #6d9886;
-$color-contrast: #393e46;
-$page-width: min(1300px, 90vw);
-$page-text: 1.2em;
+@import "primeicons/primeicons.css";
 
 * {
 	font-family: "Montserrat", sans-serif;
