@@ -9,23 +9,20 @@ export const home = {
 	],
 	timeline: [
 		{
-			date: 'May 2020',
-			label: "Finished Bachelor's degree",
-		},
-		{
-			date: 'May 2022',
-			label: "Finished Master's degree, began working at Vanguard",
+			date: 'Aug 2026',
+			label: 'Promoted to Senior Full Stack Engineer',
 		},
 		{
 			date: 'Dec 2023',
 			label: 'Promoted to Software Engineer II',
 		},
 		{
-			date: 'Aug 2026',
-			label: 'Promoted to Senior Full Stack Engineer',
+			date: 'May 2022',
+			label: "Finished Master's degree, began working at Vanguard",
 		},
 		{
-			date: 'Now',
+			date: 'May 2020',
+			label: "Finished Bachelor's degree",
 		},
 	],
 };
