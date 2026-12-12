@@ -41,7 +41,4 @@ instruments and finding new music to learn and listen to.",
 	foundryLinkIntro:
 		"If you're looking for my Foundry VTT instance, check out",
 	foundryLink: 'foundry.adrianbinkley.com',
-	paintingPhotosLinkIntro:
-		"Want to know what I've been painting? See some highlights from my collection",
-	paintingPhotosLink: 'https://photos.app.goo.gl/kbE2Ffpvzoq7x9kP9',
 };

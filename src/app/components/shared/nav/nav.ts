@@ -65,12 +65,6 @@ export class NavComponent implements OnInit {
 				routerLink: '/gallery',
 				style: this.itemStyle('gallery'),
 			},
-			{
-				label: 'Contact',
-				icon: PrimeIcons.ENVELOPE,
-				routerLink: '/contact',
-				style: this.itemStyle('contact'),
-			},
 		];
 	}
 

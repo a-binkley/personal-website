@@ -1,5 +1,5 @@
 <app-nav current="about"></app-nav>
-<div id="about-wrapper" role="main">
+<div class="page-wrapper" role="main">
 	<div id="about-content">
 		<h1>{{ text.pageIntro }}</h1>
 		<p>{{ text.background }}</p>
@@ -8,9 +8,30 @@
 			{{ text.foundryLinkIntro }}
 			<a [href]="'https://' + text.foundryLink">{{ text.foundryLink }}</a>
 		</p>
+		<br />
+		<h1>Want to get in touch?</h1>
 		<p>
-			{{ text.paintingPhotosLinkIntro }}
-			<a [href]="text.paintingPhotosLink" target="_blank">here</a>
+			You can email me at
+			<a id="emailLink" [href]="`mailto:${emailAddress}`"
+				>{{ emailAddress }}</a
+			>&nbsp;
+			<p-button
+				icon="pi pi-copy"
+				ariaLabel="copy"
+				size="small"
+				[dt]="emailCopyBtn"
+				(onClick)="copyEmail()"
+			/>, message me on
+			<a
+				href="https://www.linkedin.com/in/adrian-binkley/"
+				target="_blank"
+				>LinkedIn</a
+			>, or send a transmission via
+			<a
+				href="https://datatracker.ietf.org/doc/html/rfc1149"
+				target="_blank"
+				>RFC 1149</a
+			>
 		</p>
 	</div>
 </div>

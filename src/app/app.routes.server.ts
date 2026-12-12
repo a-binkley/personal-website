@@ -18,10 +18,6 @@ export const serverRoutes: ServerRoute[] = [
 		renderMode: RenderMode.Client,
 	},
 	{
-		path: 'contact',
-		renderMode: RenderMode.Client,
-	},
-	{
 		path: '**',
 		renderMode: RenderMode.Client,
 	},
